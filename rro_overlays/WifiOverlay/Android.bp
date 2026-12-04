@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "TB8703NWifiOverlay",
+    vendor: true,
+}
