@@ -197,9 +197,16 @@ vendor/lib/libmmcamera_ov5695_f5695ak.so
 vendor/lib/libmmcamera_ov5695_ccbfl05006.so
 vendor/lib/libmmcamera_imx219_fx219aq.so
 
-# Graphics firmware 
-etc/firmware/a506_zap.b00:vendor/firmware/a506_zap.b00
-etc/firmware/a506_zap.b01:vendor/firmware/a506_zap.b01
-etc/firmware/a506_zap.b02:vendor/firmware/a506_zap.b02
-etc/firmware/a506_zap.elf:vendor/firmware/a506_zap.elf
-etc/firmware/a506_zap.mdt:vendor/firmware/a506_zap.mdt
+# Graphics firmware TB-8703N
+etc/firmware/a506_zap.b00:vendor/firmware/variant/msm/a506_zap.b00
+etc/firmware/a506_zap.b01:vendor/firmware/variant/msm/a506_zap.b01
+etc/firmware/a506_zap.b02:vendor/firmware/variant/msm/a506_zap.b02
+etc/firmware/a506_zap.elf:vendor/firmware/variant/msm/a506_zap.elf
+etc/firmware/a506_zap.mdt:vendor/firmware/variant/msm/a506_zap.mdt
+
+# Graphics firmware TB-8703F
+etc/firmware/a506_zap.b00:vendor/firmware/variant/apq/a506_zap.b00
+etc/firmware/a506_zap.b01:vendor/firmware/variant/apq/a506_zap.b01
+etc/firmware/a506_zap.b02:vendor/firmware/variant/apq/a506_zap.b02
+etc/firmware/a506_zap.elf:vendor/firmware/variant/apq/a506_zap.elf
+etc/firmware/a506_zap.mdt:vendor/firmware/variant/apq/a506_zap.mdt
