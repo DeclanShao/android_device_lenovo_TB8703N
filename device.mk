@@ -25,6 +25,9 @@ PRODUCT_AAPT_PREF_CONFIG := xhdpi
 TARGET_SCREEN_HEIGHT := 1920
 TARGET_SCREEN_WIDTH := 1200
 
+# Init
+$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH)/init:libinit_tb8703)
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
