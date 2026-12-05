@@ -19,8 +19,5 @@ TARGET_OTA_ASSERT_DEVICE := TB-8703X,TB-8703F,TB-8703R,TB-8703N,TB8703X,TB8703F,
 # Kernel
 TARGET_KERNEL_CONFIG := tb8703n_defconfig
 
-# Properties
-TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
-
 # Inherit the proprietary files
 include vendor/lenovo/TB8703N/BoardConfigVendor.mk
