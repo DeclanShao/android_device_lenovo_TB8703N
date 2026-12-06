@@ -10,6 +10,7 @@ cc_library_shared {
     name: "libcamshim",
     vendor: true,
     compile_multilib: "32",
+    stl: "none",
     srcs: [
         "libshims.cpp",
     ],
@@ -25,14 +26,12 @@ cc_library_shared {
     name: "libshims_camera",
     vendor: true,
     compile_multilib: "32",
+    stl: "none",
     srcs: [
-        "bionic/bionic_time_conversions.cpp",
-        "bionic/pthread_cond.cpp",
-    ],
-    local_include_dirs: [
-        ".",
+        "bionic/pthread_cond_timedwait.cpp",
     ],
     shared_libs: [
         "libc",
+        "libdl",
     ],
 }
