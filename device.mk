@@ -38,6 +38,7 @@ PRODUCT_PACKAGES += \
 
 # Camera shim
 PRODUCT_PACKAGES += \
+    libcamshim \
     libshims_camera
 
 # Inherit the proprietary files
