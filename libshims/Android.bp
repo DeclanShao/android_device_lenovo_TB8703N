@@ -1,0 +1,38 @@
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Camera shims
+
+// libmmcamera2_stats_modules.so, libandroid.so and libgui.so replacement
+cc_library_shared {
+    name: "libcamshim",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: [
+        "libshims.cpp",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+}
+
+// mm-qcamera-daemon bionic compatibility
+cc_library_shared {
+    name: "libshims_camera",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: [
+        "bionic/bionic_time_conversions.cpp",
+        "bionic/pthread_cond.cpp",
+    ],
+    local_include_dirs: [
+        ".",
+    ],
+    shared_libs: [
+        "libc",
+    ],
+}
