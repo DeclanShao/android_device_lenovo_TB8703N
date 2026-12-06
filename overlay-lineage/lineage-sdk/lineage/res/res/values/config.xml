@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2015-2016 The CyanogenMod Project
+     Copyright (C) 2017-2021 The LineageOS Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+
+    <!-- All the capabilities of the LEDs on this device, stored as a bit field.
+
+         The tablet has one green LED on mpp2, no colour control and no
+         adjustable brightness, but it can pulse:
+
+         LIGHTS_PULSATING_LED = 8
+         LIGHTS_BATTERY_LED = 64
+
+         tb-common ships the same value for the TB8703 family. -->
+    <integer name="config_deviceLightCapabilities">72</integer>
+
+    <!-- Hardware keys present on the device, stored as a bit field.
+         Only the volume rocker survives the gpio-keys deletions in
+         tb8703-msm8953-mtp.dtsi, and the Himax touch node has no key area. -->
+    <integer name="config_deviceHardwareKeys">64</integer>
+
+    <!-- Same set is able to wake the device. -->
+    <integer name="config_deviceHardwareWakeKeys">64</integer>
+
+</resources>
