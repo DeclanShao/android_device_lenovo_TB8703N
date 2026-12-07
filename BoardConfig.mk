@@ -17,7 +17,7 @@ TARGET_SCREEN_DENSITY := 320
 TARGET_OTA_ASSERT_DEVICE := TB-8703X,TB-8703F,TB-8703R,TB-8703N,TB8703X,TB8703F,TB8703N,TB8703R
 
 # Kernel
-TARGET_KERNEL_CONFIG := tb8703n_defconfig
+TARGET_KERNEL_CONFIG := vendor/tb8703_defconfig
 
 # Inherit the proprietary files
 include vendor/lenovo/TB8703N/BoardConfigVendor.mk
