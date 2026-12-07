@@ -34,6 +34,18 @@ $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH)/init:libinit_tb8
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
+# Audio
+# Only the files that describe this board's wiring live here, everything
+# else (effects, tuning mixer, sound trigger) is shared with the
+# common tree. The speakers are driven through an external PA (Ext Spk Switch)
+# and the headphone jack through its own PA (HS PA Open), which no other
+# msm8953 device in the common tree has, and the acdb calibration ids in the
+# platform info belong to that same wiring.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/audio/audio_platform_info_intcodec.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_platform_info_intcodec.xml \
+    $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(LOCAL_PATH)/configs/audio/mixer_paths_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths_mtp.xml
+
 # Camera
 PRODUCT_PACKAGES += \
     camera.msm8953 
