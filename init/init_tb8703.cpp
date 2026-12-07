@@ -87,6 +87,7 @@ static void set_device_properties()
 
     if (baseband == "apq") {
         // TB-8703F, APQ8053 (Wi-Fi only)
+        property_override("ro.soc.model", "APQ8053");
         property_override("ro.build.description", "msm8953_64-user 6.0.1 MMB29M 65 release-keys");
         property_override("ro.product.name", "TB-8703F");
         property_override_dual("ro.product.device", "ro.vendor.product.device", "TB-8703F");
@@ -97,6 +98,7 @@ static void set_device_properties()
         property_override("ro.product.ota.model", "LenovoTB-8703F_ROW");
     } else if (baseband == "msm") {
         // TB-8703N, MSM8953 (LTE, PRC). Same hardware as the TB-8703X ROW unit.
+        property_override("ro.soc.model", "MSM8953");
         property_override("ro.build.description", "msm8953_64-user 6.0.1 MMB29M 58 release-keys");
         property_override("ro.build.display.id", "TB-8703N_S000007_180128_PRC");
         property_override("ro.build.version.incremental", "TB-8703N_S000007_180128_PRC");
