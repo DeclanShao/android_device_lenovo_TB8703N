@@ -43,5 +43,13 @@ PRODUCT_PACKAGES += \
     libcamshim \
     libshims_camera
 
+# Variant firmware
+# The Adreno zap shader differs between the APQ8053 (TB-8703F) and the
+# MSM8953 (TB-8703X/N) boards and is signed for its SoC. Both sets ship
+# under /vendor/firmware/variant/, and this script promotes the right one
+# at install time based on the baseband the bootloader reports.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/move_files.sh:install/bin/move_files.sh
+
 # Inherit the proprietary files
 $(call inherit-product, vendor/lenovo/TB8703N/TB8703N-vendor.mk)
