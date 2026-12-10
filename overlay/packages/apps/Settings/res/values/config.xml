@@ -17,8 +17,9 @@
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- Settings only inflates the "Smooth display" preference when this is
-         true, and that preference is what drives PEAK_REFRESH_RATE. -->
+    <!-- Gates the "Smooth display" preference and, with it, the peak refresh
+         rate switch: PeakRefreshRatePreferenceController only goes AVAILABLE
+         when this is true and DisplayManager reports a mode above 60 Hz. -->
     <bool name="config_show_smooth_display">true</bool>
 
 </resources>

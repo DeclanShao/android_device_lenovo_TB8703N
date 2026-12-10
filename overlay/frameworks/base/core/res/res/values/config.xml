@@ -40,12 +40,13 @@
          TB8703 device tree: seven levels, eight backlight values. -->
     <bool name="config_automatic_brightness_available">true</bool>
 
-    <!-- One video-mode timing only: dsi-panel-auont51021_1200p_video.dtsi
-         declares panel-framerate 60, so 60 stays the working rate. The peak is
-         declared so the Settings refresh rate switches have something to show;
-         it only becomes real once the kernel carries a 90 Hz mode. -->
+    <!-- One video-mode timing today: dsi-panel-auont51021_1200p_video.dtsi
+         declares panel-framerate 60, so 60 is both the default frame rate and
+         the default peak. Settings only offers the peak switch once the kernel
+         advertises a faster mode, and turning it on writes that mode straight
+         to PEAK_REFRESH_RATE; turning it off writes 60 back. -->
     <integer name="config_defaultRefreshRate">60</integer>
-    <integer name="config_defaultPeakRefreshRate">90</integer>
+    <integer name="config_defaultPeakRefreshRate">60</integer>
 
     <integer name="config_autoBrightnessBrighteningLightDebounce">2000</integer>
     <integer name="config_autoBrightnessDarkeningLightDebounce">5000</integer>
