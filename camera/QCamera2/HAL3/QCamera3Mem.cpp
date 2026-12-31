@@ -1137,6 +1137,15 @@ int32_t QCamera3GrallocMemory::getBufferIndex(uint32_t frameNumber)
  *==========================================================================*/
 int QCamera3GrallocMemory::cacheOps(uint32_t index, unsigned int cmd)
 {
+    bool needToInvalidate = false;
+    struct private_handle_t *privateHandle = NULL;
+    privateHandle = (struct private_handle_t *)getBufferHandle(index);
+
+    if (privateHandle && (privateHandle->flags &
+         (private_handle_t::PRIV_FLAGS_NON_CPU_WRITER))) {
+        needToInvalidate = true;
+    }
+
     if (index >= MM_CAMERA_MAX_NUM_FRAMES) {
         LOGE("Index out of bounds");
         return -1;
