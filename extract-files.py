@@ -14,7 +14,9 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/lenovo/TB8703N',
     'device/lenovo/msm8953-common',
+    'vendor/lenovo/msm8953-common',
     'hardware/qcom-caf/msm8953',
     'vendor/qcom/opensource/dataservices',
     'vendor/qcom/opensource/commonsys/display',
@@ -54,6 +56,22 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/mm-qcamera-daemon': blob_fixup()
         .add_needed('libshims_camera.so')
         .binary_regex_replace(b'/data/misc/camera/', b'/data/vendor/qcam/'),
+    # Legacy libstdc++
+    #
+    # These 32-bit blobs still link against libstdc++.so, which has not been
+    # part of the platform since Android 8; use the vendor compat copy built
+    # by bionic instead.
+    (
+        'vendor/lib/libchromaflash.so',
+        'vendor/lib/libmmcamera_hdr_gb_lib.so',
+        'vendor/lib/liboptizoom.so',
+        'vendor/lib/libseemore.so',
+        'vendor/lib/libtrueportrait.so',
+        'vendor/lib/libubifocus.so',
+        'vendor/lib/libts_detected_face_hal.so',
+        'vendor/lib/libts_face_beautify_hal.so',
+    ): blob_fixup()
+        .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
