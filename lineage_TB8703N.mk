@@ -15,9 +15,6 @@ $(call inherit-product, device/lenovo/TB8703N/device.mk)
 # Inherit some common LineageOS stuff.
 $(call inherit-product, vendor/lineage/config/common_full_tablet.mk)
 
-# Window extensions
-$(call inherit-product, $(SRC_TARGET_DIR)/product/window_extensions.mk)
-
 # Device identifier. This must come after all inclusions
 PRODUCT_DEVICE := TB8703N
 PRODUCT_NAME := lineage_TB8703N
